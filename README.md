@@ -1,121 +1,85 @@
-# VisionGuard — Construction Site Safety Intelligence
+# VisionGuard
 
-A hackathon-ready computer-vision dashboard for construction-site safety monitoring.
+VisionGuard is a construction-site safety dashboard with a live computer-vision loop. It runs a React command center in the browser and a FastAPI service that uses YOLO11 to detect people and vehicles from a webcam feed.
 
-## What works in this build
+> **Prototype notice:** the live webcam detector is real. Fleet metrics, incidents, analytics, site map, and Safety Agent content are deliberately labelled **Demo Mode** until they are connected to persistent site data and safety rules.
 
-- Premium dark command-center dashboard
-- Overview, Cameras, Alerts, Events, Analytics, Site Map, Safety Agent and Settings pages
-- Browser webcam access
-- FastAPI vision backend
-- YOLO11 person/vehicle detection
-- Live bounding boxes and confidence labels
-- Visibility-quality heuristic
-- Backend health/device status
-- Camera selection and live-view navigation
-- Responsive layout
-- CPU fallback; CUDA is used automatically when available
+## What it does
 
-> The PPE, restricted-zone, tracking and multi-camera handoff concepts are represented in the product UI/data model, but this build's actual ML detector is the general YOLO11 model. PPE-specific detection requires a PPE-trained model.
+- Streams browser webcam frames to the vision API as JPEGs.
+- Draws YOLO11 bounding boxes, labels, confidence, inference latency, and AI processing FPS over the live preview.
+- Reports API health and a heuristic image-visibility score based on brightness, contrast, and sharpness.
+- Provides responsive operations screens for cameras, alerts, events, analytics, map, settings, and a demo safety-agent experience.
 
-## Folder structure
+The bundled `yolo11n` model detects general COCO classes such as people and vehicles. It does **not** verify helmets, vests, restricted zones, identities, or other PPE policies. Do not use this prototype as the sole safety-control system.
+
+## Project structure
 
 ```text
 visionguard/
-├── src/
-├── public/
-├── backend/
+├── src/                 # React + Vite frontend
+├── backend/             # FastAPI + YOLO11 service
 │   ├── main.py
 │   └── requirements.txt
+├── .env.example         # Frontend API URL example
 ├── package.json
-├── index.html
-├── start.ps1
-└── README.md
+└── start.ps1            # Windows convenience launcher
 ```
 
-## Option A — automatic start on Windows
+## Requirements
 
-From the project root in PowerShell:
+- Node.js 20 or later
+- Python 3.10 or later
+- A webcam and a modern Chromium-based browser for the live-view feature
+
+CUDA is optional. The API automatically falls back to CPU when CUDA is not available.
+
+## Run locally
+
+### 1. Start the backend
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+On the first run, Ultralytics may download `yolo11n.pt`. The service is ready when `http://127.0.0.1:8000/api/health` returns `"ok": true`.
+
+### 2. Start the frontend
+
+In a second terminal from the project root:
+
+```powershell
+Copy-Item .env.example .env
+npm ci
+npm run dev
+```
+
+Open the local Vite URL printed in the terminal (normally `http://127.0.0.1:5173`). Open **Overview**, press **Start webcam**, and allow camera access.
+
+`VITE_VISION_API` in `.env` can point the frontend at another API URL. Restart Vite after changing it.
+
+### Windows shortcut
+
+From the project root, this starts the backend in a separate PowerShell window and Vite in the current one:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 .\start.ps1
 ```
 
-The script opens a backend terminal and starts the Vite frontend in the current terminal.
+## API
 
-## Option B — manual start
+- `GET /api/health` — service, device, model, and readiness state.
+- `POST /api/detect` — accepts a JPEG request body and returns detections, class counts, image visibility, frame size, latency, and inference device.
+- `GET /docs` — interactive FastAPI documentation.
 
-### Backend terminal
+## Configuration and safety notes
 
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-
-First run downloads `yolo11n.pt` automatically if it is not already present.
-
-Backend checks:
-
-- `http://127.0.0.1:8000/`
-- `http://127.0.0.1:8000/api/health`
-- `http://127.0.0.1:8000/docs`
-
-### Frontend terminal
-
-From the project root:
-
-```powershell
-npm install
-npm run dev
-```
-
-Open the Vite URL, normally `http://localhost:5173`.
-
-## Live camera test
-
-1. Start the backend.
-2. Start the frontend.
-3. Open **Cameras**.
-4. Select a camera and click **Open live view**.
-5. On Overview click **Use webcam**.
-6. Allow browser camera permission.
-7. The video feed should show YOLO boxes and confidence labels.
-
-## If the camera is not available
-
-Use Chrome/Edge on `localhost` and allow camera access. The browser camera is accessed directly by the frontend; the backend never needs direct access to the laptop camera.
-
-## Architecture
-
-```text
-Browser webcam
-      │ JPEG frames
-      ▼
-React + Vite
-      │ POST /api/detect
-      ▼
-FastAPI
-      │
-      ▼
-YOLO11
-      │
-      ├── detections
-      ├── confidence
-      └── visibility score
-      ▼
-Live VisionGuard dashboard
-```
-
-## Next ML upgrades
-
-1. PPE-trained detector: helmet/vest/shoes
-2. Person tracking with persistent IDs
-3. Polygon restricted-zone rules
-4. Event persistence/debounce
-5. Camera degradation and blind-spot analysis
-6. Multi-camera handoff
-7. Evidence snapshots and event database
+- `VISIONGUARD_ALLOWED_ORIGINS` is an optional comma-separated environment variable for API CORS origins. By default, only local Vite addresses are accepted.
+- Model weights, virtual environments, build output, environment files, caches, and operating-system files are ignored by Git.
+- The visibility score is a UI signal, not a calibrated safety measurement.

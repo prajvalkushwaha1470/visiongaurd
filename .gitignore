@@ -1,7 +1,31 @@
+# JavaScript
 node_modules/
 dist/
+.vite/
+.runtime/
+
+# Python
 .venv/
+venv/
 __pycache__/
-*.pyc
-backend/yolo11n.pt
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Runtime configuration and local data
 .env
+.env.*
+!.env.example
+backend/*.pt
+backend/*.onnx
+backend/runs/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
