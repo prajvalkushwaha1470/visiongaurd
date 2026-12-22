@@ -78,6 +78,7 @@ function PanelHeader({title, description, action}) {
   return <div className="panel-header"><div><h2>{title}</h2><p>{description}</p></div>{action}</div>;
 }
 
+/** Render a centered empty, loading, or error state with an optional action. */
 function EmptyState({icon: Icon, title, description, action}) {
   return <div className="empty-state"><span className="empty-icon"><Icon size={20} /></span><strong>{title}</strong><p>{description}</p>{action}</div>;
 }
