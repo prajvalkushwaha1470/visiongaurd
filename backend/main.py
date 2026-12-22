@@ -5,7 +5,7 @@ import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, AsyncIterator
+from typing import Any, AsyncIterator, TypedDict
 
 import cv2
 import numpy as np
@@ -35,6 +35,14 @@ ALLOWED_LABELS = {
     "bicycle",
     "forklift",
 }
+
+
+class Detection(TypedDict):
+    """A single detection returned by the vision API."""
+
+    label: str
+    confidence: float
+    box: list[float]
 
 
 def get_allowed_origins() -> list[str]:
