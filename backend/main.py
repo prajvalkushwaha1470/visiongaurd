@@ -5,7 +5,7 @@ import os
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, AsyncIterator
 
 import cv2
 import numpy as np
@@ -43,7 +43,7 @@ def get_allowed_origins() -> list[str]:
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI):
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Load the detector once and keep the API responsive if model loading fails."""
     global model, model_error, DEVICE
 
