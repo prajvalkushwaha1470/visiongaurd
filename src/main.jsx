@@ -60,6 +60,7 @@ function DemoBadge({label = 'Demo mode'}) {
   return <span className="demo-badge"><i />{label}</span>;
 }
 
+/** Wrap dashboard content in the shared panel surface. */
 function Panel({children, className = ''}) {
   return <section className={'panel ' + className}>{children}</section>;
 }
