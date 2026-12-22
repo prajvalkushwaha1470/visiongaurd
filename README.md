@@ -4,6 +4,13 @@ VisionGuard is a construction-site safety dashboard with a live computer-vision 
 
 > **Prototype notice:** the live webcam detector is real. Fleet metrics, incidents, analytics, site map, and Safety Agent content are deliberately labelled **Demo Mode** until they are connected to persistent site data and safety rules.
 
+## Project overview
+
+VisionGuard is a construction-site safety monitoring dashboard that combines a
+browser-based React interface with a Python vision service. The browser captures
+webcam frames, the FastAPI backend runs YOLO11 inference, and the dashboard
+renders detections over the live video preview.
+
 ## What it does
 
 - Streams browser webcam frames to the vision API as JPEGs.
