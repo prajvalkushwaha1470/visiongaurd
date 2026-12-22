@@ -73,6 +73,7 @@ function PageHeader({eyebrow, title, description, label = 'Demo mode', children}
   </header>;
 }
 
+/** Render a panel title, supporting text, and optional action. */
 function PanelHeader({title, description, action}) {
   return <div className="panel-header"><div><h2>{title}</h2><p>{description}</p></div>{action}</div>;
 }
