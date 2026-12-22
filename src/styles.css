@@ -22,7 +22,7 @@
 body { margin: 0; min-width: 320px; background: radial-gradient(circle at 75% -10%, #143657 0, var(--bg) 37%, #050b12 75%); color: var(--text); }
 button, input { font: inherit; }
 button { color: inherit; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 .app-shell { min-height: 100vh; }
 .sidebar { background: rgba(5, 13, 22, .94); border-right: 1px solid var(--line); display: flex; flex-direction: column; inset: 0 auto 0 0; padding: 20px 14px 14px; position: fixed; width: 250px; z-index: 30; }
