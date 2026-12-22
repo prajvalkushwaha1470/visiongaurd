@@ -124,6 +124,18 @@ Send the raw JPEG bytes as the request body with
 Each `box` is `[x1, y1, x2, y2]` in input-frame pixels. Error responses retain
 the same `detections` and `visibility` fields and add an `error` message.
 
+### Visibility heuristic
+
+The API converts each frame to grayscale and combines three bounded signals:
+
+- **Brightness:** rewards pixels near the target midpoint and penalizes very
+  dark or washed-out frames.
+- **Contrast:** rewards a wider grayscale distribution.
+- **Sharpness:** uses the variance of the Laplacian to estimate edge definition.
+
+The result is clamped to a 20–100 score for display. It is a visibility hint,
+not a calibrated safety or image-quality certification.
+
 ## Configuration and safety notes
 
 - `VISIONGUARD_ALLOWED_ORIGINS` is an optional comma-separated environment variable for API CORS origins. By default, only local Vite addresses are accepted.
