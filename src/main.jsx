@@ -58,7 +58,7 @@ const chartData = [
 
 /** Mark illustrative dashboard data without changing the label's text. */
 function DemoBadge({label = 'Demo mode'}) {
-  return <span className="demo-badge"><i />{label}</span>;
+  return <span className="demo-badge"><i aria-hidden="true" />{label}</span>;
 }
 
 /** Wrap dashboard content in the shared panel surface. */
