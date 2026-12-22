@@ -83,6 +83,7 @@ function EmptyState({icon: Icon, title, description, action}) {
   return <div className="empty-state"><span className="empty-icon"><Icon size={20} /></span><strong>{title}</strong><p>{description}</p>{action}</div>;
 }
 
+/** Select a compact status icon for an event severity. */
 function EventIcon({type}) {
   if (type === 'critical') return <Siren size={15} />;
   if (type === 'warning') return <AlertTriangle size={15} />;
