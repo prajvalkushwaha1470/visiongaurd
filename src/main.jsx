@@ -65,6 +65,7 @@ function Panel({children, className = ''}) {
   return <section className={'panel ' + className}>{children}</section>;
 }
 
+/** Render a page title, description, demo marker, and optional actions. */
 function PageHeader({eyebrow, title, description, label = 'Demo mode', children}) {
   return <header className="page-header">
     <div><span className="eyebrow">{eyebrow}</span><div className="title-row"><h1>{title}</h1><DemoBadge label={label} /></div><p>{description}</p></div>
