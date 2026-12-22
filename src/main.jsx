@@ -4,6 +4,7 @@ import {Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tool
 import {Activity, AlertTriangle, ArrowUpRight, BarChart3, BellRing, Bot, Camera, CheckCircle2, ChevronDown, CloudCog, Crosshair, Database, Eye, Filter, Gauge, LayoutDashboard, Layers3, LoaderCircle, Map, Menu, MoreHorizontal, Pause, Play, Radio, RefreshCw, ScanLine, Settings, ShieldAlert, ShieldCheck, Siren, Sparkles, Users, Video, WifiOff, X, Zap} from 'lucide-react';
 import './styles.css';
 
+// Normalize the configured API base so endpoint paths can be appended safely.
 const API_BASE = (import.meta.env.VITE_VISION_API || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const SCAN_INTERVAL_MS = 450;
 
