@@ -133,6 +133,7 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
 
     Successful responses retain the original frontend contract: detections,
     counts, visibility, frame dimensions, inference time, and device.
+    The request body is decoded directly; no multipart form parsing is needed.
     """
     global DEVICE
     started = time.perf_counter()
