@@ -252,6 +252,7 @@ function CameraPanel({camera}) {
   useEffect(() => {
     if (cameraState !== 'live' || !scanning) return undefined;
     let cancelled = false;
+    // Capture JPEG frames, then pace the next request from elapsed work time.
     const scan = async () => {
       const startedAt = performance.now();
       const video = videoRef.current;
