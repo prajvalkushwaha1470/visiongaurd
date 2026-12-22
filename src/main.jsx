@@ -186,6 +186,7 @@ function CameraPanel({camera}) {
     setFps(0);
     setError('');
   };
+  // Refresh readiness without leaving an old health request active.
   const checkBackend = async () => {
     healthAbortRef.current?.abort();
     const controller = new AbortController();
