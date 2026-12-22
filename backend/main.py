@@ -46,6 +46,7 @@ class Detection(TypedDict):
 
 
 def get_allowed_origins() -> list[str]:
+    """Return configured CORS origins without empty entries."""
     value = os.getenv("VISIONGUARD_ALLOWED_ORIGINS", "")
     return [origin.strip() for origin in value.split(",") if origin.strip()]
 
@@ -106,11 +107,13 @@ def error_response(message: str, status_code: int) -> JSONResponse:
 
 @app.get("/")
 def root() -> dict[str, Any]:
+    """Report service identity and whether the detector is ready."""
     return {"service": "VisionGuard Vision API", "ok": model is not None, "docs": "/docs"}
 
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
+    """Expose model readiness and runtime configuration."""
     ready = model is not None
     return {
         "ok": ready,
