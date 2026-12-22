@@ -163,7 +163,7 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
             logger.exception("YOLO inference failed")
             return error_response("Inference failed. Check the model and runtime.", 500)
 
-    names = result.names
+    names: dict[int, str] = result.names
     detections: list[Detection] = []
     counts: dict[str, int] = {}
 
