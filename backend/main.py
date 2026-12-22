@@ -149,6 +149,8 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
     if len(raw) > MAX_IMAGE_BYTES:
         return error_response("Frame is larger than the allowed upload size.", 413)
 
+    # Decode directly from the raw JPEG body so the API stays compatible with
+    # the frontend's browser-generated Blob upload.
     frame: np.ndarray | None = cv2.imdecode(
         np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR
     )
