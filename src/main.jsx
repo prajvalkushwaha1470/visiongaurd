@@ -6,6 +6,7 @@ import './styles.css';
 
 // Normalize the configured API base so endpoint paths can be appended safely.
 const API_BASE = (import.meta.env.VITE_VISION_API || 'http://127.0.0.1:8000').replace(/\/$/, '');
+// Keep scan requests paced without forcing a fixed interval on slow responses.
 const SCAN_INTERVAL_MS = 450;
 
 const navigation = [
