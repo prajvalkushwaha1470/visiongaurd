@@ -299,6 +299,7 @@ function CameraPanel({camera}) {
     };
   }, [cameraState, scanning]);
   useEffect(() => {
+    // Redraw boxes continuously so the overlay follows the video dimensions.
     const draw = () => {
       const video = videoRef.current;
       const overlay = overlayRef.current;
