@@ -129,6 +129,15 @@ Set-ExecutionPolicy -Scope Process Bypass
 - `POST /api/detect` — accepts a JPEG request body and returns detections, class counts, image visibility, frame size, latency, and inference device.
 - `GET /docs` — interactive FastAPI documentation.
 
+## Future scope
+
+- Train or integrate a custom PPE model for helmets, vests, and restricted-zone
+  rules.
+- Replace illustrative incident and fleet data with a persistent
+  SQLite or PostgreSQL event store.
+- Add authenticated site configuration, audit history, and production alert
+  routing after the safety-policy model is defined.
+
 ### `POST /api/detect` contract
 
 Send the raw JPEG bytes as the request body with
