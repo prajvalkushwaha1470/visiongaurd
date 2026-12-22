@@ -102,6 +102,28 @@ Set-ExecutionPolicy -Scope Process Bypass
 - `POST /api/detect` — accepts a JPEG request body and returns detections, class counts, image visibility, frame size, latency, and inference device.
 - `GET /docs` — interactive FastAPI documentation.
 
+### `POST /api/detect` contract
+
+Send the raw JPEG bytes as the request body with
+`Content-Type: image/jpeg`. A successful response contains:
+
+```json
+{
+  "detections": [
+    {"label": "person", "confidence": 0.91, "box": [10, 20, 100, 200]}
+  ],
+  "counts": {"person": 1},
+  "visibility": 82,
+  "frame_width": 1280,
+  "frame_height": 720,
+  "inference_ms": 41.2,
+  "device": "cpu"
+}
+```
+
+Each `box` is `[x1, y1, x2, y2]` in input-frame pixels. Error responses retain
+the same `detections` and `visibility` fields and add an `error` message.
+
 ## Configuration and safety notes
 
 - `VISIONGUARD_ALLOWED_ORIGINS` is an optional comma-separated environment variable for API CORS origins. By default, only local Vite addresses are accepted.
