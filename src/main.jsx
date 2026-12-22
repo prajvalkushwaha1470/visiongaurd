@@ -206,6 +206,7 @@ function CameraPanel({camera}) {
       window.clearTimeout(timeout);
     }
   };
+  // Ignore a late camera stream if the user stops or switches the camera.
   const startCamera = async () => {
     releaseCamera();
     const sequence = sequenceRef.current;
