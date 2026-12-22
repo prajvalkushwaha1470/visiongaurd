@@ -184,6 +184,7 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
             if label not in ALLOWED_LABELS:
                 continue
 
+            # Preserve the frontend contract as [x1, y1, x2, y2] in frame pixels.
             x1, y1, x2, y2 = [round(float(value), 1) for value in box.xyxy[0]]
             detections.append(
                 {
