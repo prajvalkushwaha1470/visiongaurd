@@ -195,6 +195,7 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
             )
             counts[label] = counts.get(label, 0) + 1
 
+    # Report wall-clock request latency in milliseconds for the live dashboard.
     elapsed = (time.perf_counter() - started) * 1000
     return {
         "detections": detections,
