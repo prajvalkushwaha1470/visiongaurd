@@ -57,6 +57,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     global model, model_error, DEVICE
 
     try:
+        # Prefer bundled weights, but allow Ultralytics to resolve the named model.
         model = YOLO(str(MODEL_PATH) if MODEL_PATH.exists() else f"{MODEL_NAME}.pt")
         if DEVICE.startswith("cuda"):
             try:
