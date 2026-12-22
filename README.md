@@ -19,6 +19,15 @@ renders detections over the live video preview.
   (`yolo11n`) inference.
 - **Runtime:** Browser webcam APIs, JPEG frame uploads, and JSON responses.
 
+## System architecture
+
+1. The React page requests camera access and displays the browser webcam stream.
+2. The frontend captures a JPEG frame at a controlled interval.
+3. The frame is sent to `POST /api/detect` with `Content-Type: image/jpeg`.
+4. FastAPI decodes the JPEG with OpenCV and passes the frame to YOLO11.
+5. The API filters supported COCO labels and returns detection boxes and metrics.
+6. The frontend draws boxes on a canvas and updates latency, FPS, and visibility.
+
 ## What it does
 
 - Streams browser webcam frames to the vision API as JPEGs.
