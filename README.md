@@ -11,6 +11,14 @@ browser-based React interface with a Python vision service. The browser captures
 webcam frames, the FastAPI backend runs YOLO11 inference, and the dashboard
 renders detections over the live video preview.
 
+## Technology stack
+
+- **Frontend:** React 19, Vite, Recharts, and Lucide icons.
+- **Backend:** Python, FastAPI, Uvicorn, and Pydantic-compatible request handling.
+- **Vision:** OpenCV frame decoding, NumPy arrays, and Ultralytics YOLO11
+  (`yolo11n`) inference.
+- **Runtime:** Browser webcam APIs, JPEG frame uploads, and JSON responses.
+
 ## What it does
 
 - Streams browser webcam frames to the vision API as JPEGs.
