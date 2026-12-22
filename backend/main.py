@@ -90,6 +90,7 @@ app.add_middleware(
 def visibility_score(frame: np.ndarray) -> int:
     """Return a bounded image-quality hint; this is not a safety certification."""
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    # Laplacian variance approximates edge sharpness for this UI hint.
     sharpness = float(cv2.Laplacian(gray, cv2.CV_64F).var())
     brightness = float(gray.mean())
     contrast = float(gray.std())
