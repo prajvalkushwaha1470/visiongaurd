@@ -37,6 +37,16 @@ renders detections over the live video preview.
 
 The bundled `yolo11n` model detects general COCO classes such as people and vehicles. It does **not** verify helmets, vests, restricted zones, identities, or other PPE policies. Do not use this prototype as the sole safety-control system.
 
+### Live detection versus demo data
+
+- **Live:** the browser webcam stream, JPEG upload loop, YOLO11 detections,
+  bounding boxes, inference latency, processing FPS, and visibility score.
+- **Demo:** fleet totals, incident records, analytics charts, site-map risk,
+  and Safety Agent responses.
+
+Demo labels are intentionally visible throughout the interface so illustrative
+operations data cannot be mistaken for a connected safety system.
+
 ## Project structure
 
 ```text
