@@ -157,6 +157,7 @@ async def detect(request: Request) -> JSONResponse | dict[str, Any]:
     if frame is None:
         return error_response("Frame must be a valid JPEG image.", 400)
 
+    # Keep the request contract stable while retrying CUDA inference on CPU.
     try:
         result = model.predict(frame, verbose=False, conf=0.35, imgsz=640, device=DEVICE)[0]
     except Exception:
