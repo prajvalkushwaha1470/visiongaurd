@@ -55,6 +55,7 @@ const chartData = [
   {time: '18:00', incidents: 3, people: 26}, {time: '20:00', incidents: 2, people: 14},
 ];
 
+/** Mark illustrative dashboard data without changing the label's text. */
 function DemoBadge({label = 'Demo mode'}) {
   return <span className="demo-badge"><i />{label}</span>;
 }
