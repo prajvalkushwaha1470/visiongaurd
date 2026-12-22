@@ -162,7 +162,7 @@ async def detect(request: Request):
             return error_response("Inference failed. Check the model and runtime.", 500)
 
     names = result.names
-    detections: list[dict[str, Any]] = []
+    detections: list[Detection] = []
     counts: dict[str, int] = {}
 
     if result.boxes is not None:
