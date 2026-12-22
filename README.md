@@ -83,6 +83,12 @@ uvicorn main:app --reload --port 8000
 
 On the first run, Ultralytics may download `yolo11n.pt`. The service is ready when `http://127.0.0.1:8000/api/health` returns `"ok": true`.
 
+You can verify readiness from PowerShell:
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:8000/api/health).ok
+```
+
 ### 2. Start the frontend
 
 In a second terminal from the project root:
