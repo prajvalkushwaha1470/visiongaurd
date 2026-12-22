@@ -147,6 +147,7 @@ function Overview({camera, selectCamera}) {
 }
 
 function CameraPanel({camera}) {
+  // Keep media elements and asynchronous request handles outside React state.
   const videoRef = useRef(null);
   const overlayRef = useRef(null);
   const captureRef = useRef(null);
