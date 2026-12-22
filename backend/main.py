@@ -125,7 +125,7 @@ def health() -> dict[str, Any]:
 
 
 @app.post("/api/detect")
-async def detect(request: Request):
+async def detect(request: Request) -> JSONResponse | dict[str, Any]:
     """Detect supported COCO classes from one JPEG frame.
 
     Successful responses retain the original frontend contract: detections,
