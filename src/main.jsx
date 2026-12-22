@@ -31,6 +31,7 @@ const cameras = [
   {id: 'CAM-08', name: 'North Tower', zone: 'North Tower', status: 'degraded', reliability: 71.2},
 ];
 
+// Illustrative events stay clearly labelled as demo data throughout the UI.
 const demoEvents = [
   {id: 1, type: 'critical', title: 'Worker entered machinery zone', zone: 'East Excavation', camera: 'CAM-04', time: '2 min ago', confidence: 96},
   {id: 2, type: 'warning', title: 'Helmet not detected', zone: 'Material Yard', camera: 'CAM-07', time: '7 min ago', confidence: 91},
