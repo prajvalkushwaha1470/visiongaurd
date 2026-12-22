@@ -103,6 +103,17 @@ Open the local Vite URL printed in the terminal (normally `http://127.0.0.1:5173
 
 `VITE_VISION_API` in `.env` can point the frontend at another API URL. Restart Vite after changing it.
 
+### Environment template
+
+Copy `.env.example` to `.env` before starting Vite. The template contains:
+
+```dotenv
+VITE_VISION_API=http://127.0.0.1:8000
+```
+
+The value must be the browser-reachable base URL of the FastAPI service. Do not
+append `/api/detect`; the frontend adds endpoint paths itself.
+
 ### Windows shortcut
 
 From the project root, this starts the backend in a separate PowerShell window and Vite in the current one:
