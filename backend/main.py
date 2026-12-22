@@ -73,6 +73,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     model = None
 
 
+# Prefer explicit origins when configured; otherwise allow only local Vite ports.
 origins = get_allowed_origins()
 app = FastAPI(title="VisionGuard Vision API", version="1.1.0", lifespan=lifespan)
 app.add_middleware(
